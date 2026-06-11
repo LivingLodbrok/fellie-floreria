@@ -11,13 +11,7 @@
 
 import { CATALOGO, COLOR_HEX } from "../data/catalogo.js";
 import { formatMXN, $, $$, esc } from "./formato.js";
-import {
-  construirMensaje,
-  urlWhatsApp,
-  urlInstagram,
-  copiarAlPortapapeles,
-} from "./conversion.js";
-import { mostrarToast } from "./ui.js";
+import { agregarAlCarrito } from "./carrito.js";
 
 /* Estado del pedido en curso (vive solo en el cliente) */
 const pedido = { flor: null, opcion: null, color: null };
@@ -55,7 +49,6 @@ export function abrirConfigurador(id) {
 
   pintarOpciones(flor);
   pintarSwatches(flor);
-  ocultarCanales();
   refrescar();
   abrirModal();
 }
@@ -83,7 +76,6 @@ function pintarOpciones(flor) {
       });
       b.classList.add("selected");
       b.setAttribute("aria-checked", "true");
-      ocultarCanales();
       refrescar();
     });
   });
@@ -117,7 +109,6 @@ function pintarSwatches(flor) {
       });
       sw.classList.add("selected");
       sw.setAttribute("aria-checked", "true");
-      ocultarCanales();
       refrescar();
     });
   });
@@ -138,15 +129,15 @@ function esValido() {
 }
 
 function refrescar() {
-  // Subtotal = precio fijo de la presentación elegida
+  // Precio estimado = precio fijo de la presentación elegida
   $("#cfgSubtotal").textContent = formatMXN(pedido.opcion.precio);
 
-  // Preview en vivo del mensaje (la "firma" del sitio)
+  // Resumen en vivo de la selección (la "firma" del sitio)
   $("#cfgPreview").textContent = pedido.color
-    ? construirMensaje(pedido)
-    : "Selecciona un color para ver tu mensaje de pedido…";
+    ? `${pedido.flor.nombre} · ${pedido.opcion.etiqueta} · ${pedido.color} — ${formatMXN(pedido.opcion.precio)}`
+    : "Selecciona un color para completar tu arreglo…";
 
-  // Validación del botón "Solicitar pedido"
+  // Validación del botón "Agregar al pedido"
   const btn = $("#cfgSolicitar");
   const hint = $("#cfgHint");
   if (esValido()) {
@@ -160,32 +151,18 @@ function refrescar() {
   }
 }
 
-/* ------- Revelar / ocultar los dos canales de venta --------------- */
-function mostrarCanales() {
+/* ------- Agregar el arreglo configurado al carrito ---------------- */
+function agregar() {
   if (!esValido()) return;
-  const canales = $("#cfgCanales");
-  canales.hidden = false;
-  const mensaje = construirMensaje(pedido);
-  $("#btnWhats").onclick = () =>
-    window.open(urlWhatsApp(mensaje), "_blank", "noopener");
-  $("#btnInsta").onclick = () => pedirPorInstagram(mensaje);
-  $("#btnWhats").focus();
-}
-
-function ocultarCanales() {
-  const canales = $("#cfgCanales");
-  if (canales) canales.hidden = true;
-}
-
-/* Instagram: copia el resumen y abre el DM (ver nota en conversion.js) */
-async function pedirPorInstagram(mensaje) {
-  const ok = await copiarAlPortapapeles(mensaje);
-  mostrarToast(
-    ok
-      ? "📋 Resumen copiado — pégalo en el DM de Instagram."
-      : "No pudimos copiar automáticamente. Copia tu pedido y pégalo en el DM."
-  );
-  setTimeout(() => window.open(urlInstagram(), "_blank", "noopener"), 900);
+  agregarAlCarrito({
+    id: pedido.flor.id,
+    nombre: pedido.flor.nombre,
+    categoria: pedido.flor.categoria,
+    etiqueta: pedido.opcion.etiqueta,
+    color: pedido.color,
+    precio: pedido.opcion.precio,
+  });
+  cerrarModal(); // el toast "Agregado a tu pedido 🛒" lo muestra el carrito
 }
 
 /* ------- Modal: abrir / cerrar (con accesibilidad) ---------------- */
@@ -209,5 +186,5 @@ export function initConfigurador() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal().classList.contains("open")) cerrarModal();
   });
-  $("#cfgSolicitar").addEventListener("click", mostrarCanales);
+  $("#cfgSolicitar").addEventListener("click", agregar);
 }

@@ -23,6 +23,30 @@ export function construirMensaje(pedido) {
   );
 }
 
+/* Construye el mensaje de un PEDIDO COMPLETO (carrito con varios arreglos).
+   `items` = [{ nombre, categoria, etiqueta, color, precio, cantidad }]
+   `datos` = { nombre, direccion } capturados en el carrito.
+   Sale limpio, con saltos de línea y emojis. */
+export function construirMensajeCarrito(items, datos = {}) {
+  const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+
+  let msg = `¡Hola ${NEGOCIO.nombre}! 🌷 Me gustaría hacer el siguiente pedido:\n\n`;
+
+  items.forEach((i) => {
+    msg += `🌸 ${i.cantidad}x ${i.nombre} (${i.categoria})\n`;
+    msg += `   • Presentación: ${i.etiqueta}\n`;
+    msg += `   • Color: ${i.color}\n`;
+    msg += `   • ${formatMXN(i.precio)}${i.cantidad > 1 ? " c/u" : ""}\n\n`;
+  });
+
+  msg += `💐 Total estimado: ${formatMXN(total)}\n\n`;
+  if (datos.nombre) msg += `Nombre: ${datos.nombre}\n`;
+  if (datos.direccion) msg += `Dirección de entrega: ${datos.direccion}\n`;
+  msg += `\n¿Me confirman disponibilidad y entrega? 🙌`;
+
+  return msg;
+}
+
 /* --- WhatsApp (canal principal) ----------------------------------- */
 export function urlWhatsApp(mensaje) {
   const num = NEGOCIO.whatsapp.replace(/\D/g, ""); // solo dígitos

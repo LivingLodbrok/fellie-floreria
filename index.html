@@ -38,7 +38,12 @@
           <span class="ico-wa"></span> Pedir por WhatsApp
         </a>
       </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav__actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Ver tu pedido">
+          🛒<span class="cart-btn__count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
     </div>
   </header>
 
@@ -174,34 +179,63 @@
             <strong id="cfgSubtotal">$0</strong>
           </div>
 
-          <!-- FIRMA: preview en vivo del mensaje de pedido -->
+          <!-- FIRMA: resumen en vivo de la selección -->
           <div class="cfg__preview">
-            <span class="cfg__preview-cap">Vista previa de tu mensaje</span>
+            <span class="cfg__preview-cap">Tu arreglo</span>
             <p class="cfg__bubble" id="cfgPreview"></p>
           </div>
 
-          <!-- Solicitar (bloqueado hasta que sea válido) -->
+          <!-- Agregar al pedido (bloqueado hasta que sea válido) -->
           <button class="btn btn--primary btn--block" id="cfgSolicitar" disabled>
-            Solicitar pedido
+            🛒 Agregar al pedido
           </button>
           <p class="cfg__hint" id="cfgHint" aria-live="polite"></p>
-
-          <!-- Los dos canales (ocultos hasta solicitar) -->
-          <div class="cfg__canales" id="cfgCanales" hidden>
-            <p class="cfg__canales-cap">¿Por dónde quieres cerrar tu pedido?</p>
-            <button class="btn btn--whatsapp btn--block" id="btnWhats">
-              <span class="ico-wa"></span> Pedir por WhatsApp
-            </button>
-            <button class="btn btn--insta btn--block" id="btnInsta">
-              Pedir por Instagram
-            </button>
-            <p class="cfg__note">
-              En Instagram copiamos tu resumen al portapapeles para que solo lo pegues. 💬
-            </p>
-          </div>
+          <p class="cfg__note">Puedes agregar varios arreglos; el pedido se cierra por WhatsApp o Instagram. 💬</p>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ================= CARRITO (panel lateral) ================= -->
+  <div class="cart" id="cart" aria-hidden="true">
+    <div class="cart__backdrop" data-cart-close></div>
+    <aside class="cart__panel" role="dialog" aria-modal="true" aria-label="Tu pedido">
+      <header class="cart__head">
+        <h3>Tu pedido</h3>
+        <button class="modal__close cart__close" data-cart-close aria-label="Cerrar pedido">×</button>
+      </header>
+
+      <!-- Líneas del pedido (se inyectan) -->
+      <div class="cart__items" id="cartItems"></div>
+
+      <!-- Total -->
+      <div class="cart__total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+
+      <!-- Datos del cliente -->
+      <div class="cart__form">
+        <label class="cart__label" for="cartNombre">Nombre *</label>
+        <input class="cart__input" id="cartNombre" type="text" autocomplete="name"
+               placeholder="Tu nombre" maxlength="80" />
+
+        <label class="cart__label" for="cartDireccion">Dirección de entrega (opcional)</label>
+        <input class="cart__input" id="cartDireccion" type="text" autocomplete="street-address"
+               placeholder="Calle, número, colonia…" maxlength="160" />
+      </div>
+
+      <!-- Cierre del pedido -->
+      <button class="btn btn--whatsapp btn--block" id="cartWhats" disabled>
+        <span class="ico-wa"></span> Pedir por WhatsApp
+      </button>
+      <button class="btn btn--insta btn--block" id="cartInsta" disabled>
+        Pedir por Instagram
+      </button>
+      <p class="cart__hint" id="cartHint" aria-live="polite"></p>
+      <p class="cfg__note">En Instagram copiamos tu pedido al portapapeles para que solo lo pegues. 💬</p>
+      <p class="cfg__note">El precio es estimado; se confirma por WhatsApp según disponibilidad.</p>
+    </aside>
   </div>
 
   <!-- Toast / aviso accesible -->
