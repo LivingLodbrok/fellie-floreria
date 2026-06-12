@@ -21,8 +21,8 @@ export const NEGOCIO = {
   /* --- Contacto / footer ------------------------------------------- */
   telefono: "+52 81 1654 4571",
   correo: "", // pendiente: agregar correo real cuando lo tengan
-  horario: "Pedidos por DM · Atención todos los días",
-  ubicacion: "Monterrey, N.L.",
+  horario: "Lunes a Sábado · 8:00 a.m. – 5:00 p.m.",
+  ubicacion: "San Felipe 417, Mitras Norte, Monterrey, N.L.",
 
   /* --- Quiénes somos ----------------------------------------------- */
   historia:
