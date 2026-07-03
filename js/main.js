@@ -6,7 +6,8 @@
 import { renderCatalogo } from "./catalogo.js";
 import { abrirConfigurador, initConfigurador } from "./configurador.js";
 import { initCarrito } from "./carrito.js";
-import { pintarNegocio, pintarResenas, initNavbar } from "./ui.js";
+import { pintarNegocio, pintarResenas, initNavbar, initReveal } from "./ui.js";
+import { initAuth } from "./auth.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   pintarNegocio();                 // textos y enlaces editables
@@ -15,4 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initConfigurador();              // eventos del modal/configurador
   initCarrito();                   // carrito de pedido + checkout
   initNavbar();                    // menú móvil + scroll
+  initReveal();                    // animaciones al hacer scroll
+  initAuth();                      // login con Google (Supabase; opcional)
 });

@@ -68,6 +68,24 @@ export function pintarResenas() {
   }).join("");
 }
 
+/* ---------- Reveal on scroll ----------
+   Chequeo directo en scroll (no IntersectionObserver): así también se
+   revelan los bloques que se "saltan" al navegar con anclas (#contacto). */
+export function initReveal() {
+  const pendientes = new Set($$(".reveal"));
+  const revisar = () => {
+    pendientes.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        el.classList.add("in");
+        pendientes.delete(el);
+      }
+    });
+    if (!pendientes.size) window.removeEventListener("scroll", revisar);
+  };
+  window.addEventListener("scroll", revisar, { passive: true });
+  revisar();
+}
+
 /* ---------- Navbar: menú móvil + sombra al hacer scroll ---------- */
 export function initNavbar() {
   const links = $("#navLinks");
