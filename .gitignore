@@ -13,3 +13,5 @@ desktop.ini
 
 # Configuración local del editor/preview (opcional)
 .claude/
+
+.vercel
